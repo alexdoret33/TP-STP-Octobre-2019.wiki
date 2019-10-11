@@ -1,6 +1,6 @@
 Commandes TP Spanning Tree :
 
-### router 0 :
+### Router 0 :
 ```
 enable
 conf t
@@ -27,9 +27,9 @@ vlan 80 name Vlan80
 exit
 wr
 ```
-### mode trunk :
+### Mode Trunk :
 
-### switch 1:
+### Switch 1:
 ```
 conf t
 interface range fa0/1-7
@@ -39,7 +39,7 @@ exit
 exit
 wr
 ```
-### switch 2:
+### Switch 2:
 ```
 conf t
 interface range fa0/1-5
@@ -50,8 +50,8 @@ exit
 wr
 ```
 
-### switchs d'accès :
-### 1:
+### Switchs d'accès :
+### S1:
 ```
 conf t
 interface fa0/2
@@ -71,7 +71,7 @@ exit
 exit
 wr
 ```
-### 2:
+### S2:
 ```
 conf t
 interface fa0/2
@@ -95,7 +95,7 @@ exit
 exit
 wr
 ```
-### 3:
+### S3:
 ``` 
 conf t
 interface fa0/1
@@ -111,7 +111,7 @@ exit
 exit
 wr
 ```
-### 4:
+### S4:
 ```
 conf t
 interface fa0/1
@@ -128,9 +128,9 @@ exit
 wr
 ```
 
-### LACP switch de distri :
+### LACP Switch de Distri :
 
-### mêmes commandes sur les 2 :
+### Mêmes commandes sur les deux Switchs de Distri :
 ```
 conf t
 interface range fa0/2-3
@@ -141,13 +141,13 @@ exit
 exit
 wr
 ```
-### spanning tree :
+### Spanning tree :
 ```
 conf t
 spanning-tree mode rapid-pvst
 spanning-tree vlan 10-80 root primary
 ```
-### sur les switch d'accès (uniquement les interfaces reliées à un pc) :
+### Sur les Switchs d'accès (uniquement les interfaces reliées à un pc) :
 ```
 conf t
 int range fa0/1-2
