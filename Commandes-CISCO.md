@@ -141,7 +141,7 @@ exit
 exit
 wr
 ```
-### Spanning tree :
+### Spanning tree (à appliquer sur tous les routeurs, en changeant les VLANs):
 ```
 conf t
 spanning-tree mode rapid-pvst
