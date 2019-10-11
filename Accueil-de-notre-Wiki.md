@@ -1,1 +1,0 @@
-Bienvenue sur le Wiki du TP STP du Vendredi 11 Octobre 2019.
