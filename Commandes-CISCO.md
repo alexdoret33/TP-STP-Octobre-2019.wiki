@@ -1,20 +1,20 @@
 Commandes TP Spanning Tree :
 
-router 0 :
+### router 0 :
 
-`enable`
-`conf t`
-`hostname lerouter`
-`interface fa 0/0`
-`ip add 10.0.10.1 255.255.255.0`
-`no shut`
-`exit`
-`interface fa 0/1`
-`ip add 10.0.20.1 255.255.255.0`
-`no shut`
-`exit`
+enable
+conf t
+hostname lerouter
+interface fa 0/0
+ip add 10.0.10.1 255.255.255.0
+no shut
+exit
+interface fa 0/1
+ip add 10.0.20.1 255.255.255.0
+no shut
+exit
 
-Vlans :
+### Vlans sur le routeur :
 
 vlan 10 name Vlan10
 vlan 20 name Vlan20
@@ -27,8 +27,10 @@ vlan 80 name Vlan80
 exit
 wr
 
-mode trunk :
-switch 1:
+### mode trunk :
+
+### switch 1:
+
 conf t
 interface range fa0/1-7
 switchport mode trunk
@@ -37,7 +39,8 @@ exit
 exit
 wr
 
-switch 2:
+### switch 2:
+
 conf t
 interface range fa0/1-5
 switchport mode trunk
@@ -47,8 +50,9 @@ exit
 wr
 
 
-switchs d'accès :
-1:
+### switchs d'accès :
+### 1:
+
 conf t
 interface fa0/2
 switchport access vlan 10
@@ -67,7 +71,8 @@ exit
 exit
 wr
 
-2:
+### 2:
+
 conf t
 interface fa0/2
 switchport access vlan 30
@@ -90,7 +95,8 @@ exit
 exit
 wr
 
-3:
+### 3:
+
 conf t
 interface fa0/1
 switchport access vlan 50
@@ -105,7 +111,8 @@ exit
 exit
 wr
 
-4:
+### 4:
+
 conf t
 interface fa0/1
 switchport access vlan 70
@@ -121,9 +128,9 @@ exit
 wr
 
 
-LACP switch de distri :
+### LACP switch de distri :
 
-mêmes commandes sur les 2 :
+### mêmes commandes sur les 2 :
 
 conf t
 interface range fa0/2-3
@@ -134,12 +141,14 @@ exit
 exit
 wr
 
-spanning tree :
+### spanning tree :
+
 conf t
 spanning-tree mode rapid-pvst
 spanning-tree vlan 10-80 root primary
 
-sur les switch d'accès (uniquement les interfaces reliées à un pc) :
+### sur les switch d'accès (uniquement les interfaces reliées à un pc) :
+
 conf t
 int range fa0/1-2
 spanning-tree portfast
